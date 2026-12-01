@@ -23,3 +23,7 @@ Keine Installation, keine Server, keine Kosten und kein Abo.
 ### Workout mit verschiedenen Leistungszonen
 
 ![ERG Workout Editor mit Rampen- und Steady-Blöcken in verschiedenen Leistungszonen](./Screenshot_2.png)
+
+
+## 🙏 Credits
+- **Font**: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)
