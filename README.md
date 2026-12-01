@@ -1,4 +1,4 @@
-# <img src="./ergeditor.svg" alt="ERG Workout Editor Logo" width="64"> ERG Workout Editor
+# <img src="./ergeditor.svg" alt="ERG Workout Editor Logo" width="48"> ERG Workout Editor
 
 Erstelle und bearbeite strukturierte Trainings für dein Ergometer direkt im Browser.
 
