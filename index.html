@@ -82,7 +82,8 @@ select {
   color: var(--txt);
   border-radius: 5px;
   padding: 6px 10px;
-  font-size: 14px
+  font-size: 14px;
+  outline: none;
 }
 
 .handle,
@@ -371,6 +372,55 @@ dialog::backdrop {
   color: var(--acc);
   overflow-wrap: anywhere
 }
+
+.discard-dialog {
+  text-align: center
+}
+
+.discard-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #f08a3026;
+  color: #f08a30;
+  font-size: 26px;
+  font-weight: 700
+}
+
+.discard-dialog h2 {
+  margin: 0 0 8px;
+  font-family: "Bricolage Grotesque", sans-serif
+}
+
+.discard-dialog p {
+  margin: 0 0 22px;
+  color: var(--mut);
+  line-height: 1.5
+}
+
+.discard-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px
+}
+
+.discard-actions button {
+  min-width: 110px
+}
+
+button.discard-confirm {
+  border-color: #b83b36;
+  background: #b83b36;
+  color: #fff;
+  font-weight: 600
+}
+
+button.discard-confirm:hover {
+  background: #d34b45
+}
 </style>
 </head>
 <body>
@@ -400,10 +450,20 @@ dialog::backdrop {
     <span class="icon" aria-hidden="true"></span>
     <h2 id="infoTitle">ERG-Workout-Editor</h2>
   </div>
-  <p>Workouts erstellen und bearbeiten, als ERG oder MRC exportieren.</p>
-  <p>Neuste Version und weitere Infos findet du im <a class="info-repository" href="https://github.com/zenziwerken/ERG-Workout-Editor" target="_blank" rel="noopener noreferrer">GitHub-Repository</a></p>
+  <p>Workouts erstellen, bearbeiten <br/>und als ERG oder MRC exportieren.</p>
+  <p>Die neuste Version und weitere Infos findet du im <a class="info-repository" href="https://github.com/zenziwerken/ERG-Workout-Editor" target="_blank" rel="noopener noreferrer">GitHub-Repository</a></p>
   <form method="dialog">
     <button class="primary">Schließen</button>
+  </form>
+</dialog>
+
+<dialog id="discardDialog" class="discard-dialog" aria-labelledby="discardTitle" aria-describedby="discardMessage">
+  <div class="discard-icon" aria-hidden="true">!</div>
+  <h2 id="discardTitle">Workout verwerfen?</h2>
+  <p id="discardMessage"></p>
+  <form method="dialog" class="discard-actions">
+    <button value="cancel">Abbrechen</button>
+    <button id="confirmDiscard" type="button" class="discard-confirm">Verwerfen</button>
   </form>
 </dialog>
 
@@ -804,7 +864,23 @@ $('btnSelectSame').onclick=()=>{
   selectionAnchor=sel;
   refresh();
 };
-$('btnNew').onclick=()=>{ if(confirm('Aktuelles Workout verwerfen?')){segs=[{type:'steady',dur:300,a:50,b:50}];sel=0;$('name').value='Neues Workout';$('desc').value='';refresh();} };
+let pendingDiscardAction=null;
+function requestDiscardConfirmation(message,confirmText,action){
+  pendingDiscardAction=action;
+  $('discardMessage').textContent=message;
+  $('confirmDiscard').textContent=confirmText;
+  $('discardDialog').showModal();
+}
+$('btnNew').onclick=()=>requestDiscardConfirmation(
+  'Das aktuelle Workout wird verworfen und durch ein neues ersetzt. Nicht gespeicherte Änderungen gehen verloren.',
+  'Neu starten',
+  ()=>{
+    segs=[{type:'steady',dur:300,a:50,b:50}];
+    sel=0; selected=new Set([0]); selectionAnchor=0;
+    $('name').value='Neues Workout'; $('desc').value='';
+    refresh();
+  }
+);
 $('btnInfo').onclick=()=>$('infoDialog').showModal();
 
 /* ---------- ERG / MRC Export ---------- */
@@ -1019,12 +1095,33 @@ $('btnOpen').onclick=()=>$('file').click();
 $('workoutTemplate').onchange=()=>{
   const template=workoutTemplates.find(item=>item.id===$('workoutTemplate').value);
   if(!template)return;
-  try{
-    parseFile(template.content);
-    $('name').value=template.name;
-    refresh();
-  }catch(err){alert(err.message);}
+  requestDiscardConfirmation(
+    `Das aktuelle Workout wird durch „${template.name}“ ersetzt. Nicht gespeicherte Änderungen gehen verloren.`,
+    'Vorlage laden',
+    ()=>{
+      try{
+        parseFile(template.content);
+        $('name').value=template.name;
+        refresh();
+      }catch(err){alert(err.message);}
+    }
+  );
+};
+$('discardDialog').addEventListener('close',()=>{
+  pendingDiscardAction=null;
   $('workoutTemplate').value='';
+});
+$('discardDialog').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    e.preventDefault();
+    $('discardDialog').close();
+  }
+});
+$('confirmDiscard').onclick=()=>{
+  const action=pendingDiscardAction;
+  if(!action)return;
+  $('discardDialog').close();
+  action();
 };
 $('file').onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
