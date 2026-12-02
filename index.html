@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>ERG Workout Editor</title>
+<title>ERG-Workout-Editor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' baseProfile='tiny' version='1.2'%3E%3Ccircle cx='16' cy='16' r='15' fill='none' stroke='%23fff' stroke-miterlimit='10' stroke-width='1.875'/%3E%3Ccircle cx='16' cy='16' r='15' fill='%23555d69'/%3E%3Cpath fill='%23333c47' d='M21.625 12.116V4.75l1.016-.625 7.036 5.707A14.9 14.9 0 0 1 31 16c0 8.284-6.716 15-15 15-4.64 0-8.788-2.107-11.54-5.416l6.852-7.709V5.688h2.266Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.594' d='M3.615 17.852h4.77c.339 0 .615.275.615.615v6.918a.616.616 0 0 1-.615.615h-4.77A.616.616 0 0 1 3 25.385v-6.918c0-.34.276-.615.615-.615Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.671' d='M14.779 12.963h4.442a.78.78 0 0 1 .779.778v11.48a.78.78 0 0 1-.779.779h-4.442a.78.78 0 0 1-.779-.779v-11.48a.78.78 0 0 1 .779-.778Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='2.211' d='M10.688 5.63h1.624c.38 0 .688.308.688.688v18.994c0 .38-.308.688-.688.688h-1.624a.69.69 0 0 1-.688-.688V6.318c0-.38.308-.688.688-.688Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.805' d='M21.584 4h.832c.323 0 .584.261.584.584v20.832a.583.583 0 0 1-.584.584h-.832a.583.583 0 0 1-.584-.584V4.584c0-.323.261-.584.584-.584Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.648' d='M24.615 16.222h3.77c.339 0 .615.276.615.616v8.547a.616.616 0 0 1-.615.615h-3.77a.616.616 0 0 1-.615-.615v-8.547c0-.34.276-.616.615-.616Z'/%3E%3Cpath fill='%2329abe2' d='M3.615 17.852h4.77c.339 0 .615.275.615.615v6.918a.616.616 0 0 1-.615.615h-4.77A.616.616 0 0 1 3 25.385v-6.918c0-.34.276-.615.615-.615'/%3E%3Cpath fill='%23fcee21' d='M14.779 12.963h4.442a.78.78 0 0 1 .779.778v11.48a.78.78 0 0 1-.779.779h-4.442a.78.78 0 0 1-.779-.779v-11.48a.78.78 0 0 1 .779-.778'/%3E%3Cpath fill='%23f7931e' d='M10.688 5.63h1.624c.38 0 .688.308.688.688v18.994c0 .38-.308.688-.688.688h-1.624a.69.69 0 0 1-.688-.688V6.318c0-.38.308-.688.688-.688'/%3E%3Cpath fill='%23ed1c24' d='M21.584 4h.832c.323 0 .584.261.584.584v20.832a.583.583 0 0 1-.584.584h-.832a.583.583 0 0 1-.584-.584V4.584c0-.323.261-.584.584-.584'/%3E%3Cpath fill='%2329abe2' d='M24.615 16.222h3.77c.339 0 .615.276.615.616v8.547a.616.616 0 0 1-.615.615h-3.77a.616.616 0 0 1-.615-.615v-8.547c0-.34.276-.616.615-.616'/%3E%3C/svg%3E">
 
@@ -333,19 +333,79 @@ tr.drop-above td {
 tr.drop-below td {
   box-shadow: inset 0 -3px 0 0 #fff
 }
+
+.icon {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' baseProfile='tiny' version='1.2'%3E%3Ccircle cx='16' cy='16' r='15' fill='none' stroke='%23fff' stroke-miterlimit='10' stroke-width='1.875'/%3E%3Ccircle cx='16' cy='16' r='15' fill='%23555d69'/%3E%3Cpath fill='%23333c47' d='M21.625 12.116V4.75l1.016-.625 7.036 5.707A14.9 14.9 0 0 1 31 16c0 8.284-6.716 15-15 15-4.64 0-8.788-2.107-11.54-5.416l6.852-7.709V5.688h2.266Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.594' d='M3.615 17.852h4.77c.339 0 .615.275.615.615v6.918a.616.616 0 0 1-.615.615h-4.77A.616.616 0 0 1 3 25.385v-6.918c0-.34.276-.615.615-.615Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.671' d='M14.779 12.963h4.442a.78.78 0 0 1 .779.778v11.48a.78.78 0 0 1-.779.779h-4.442a.78.78 0 0 1-.779-.779v-11.48a.78.78 0 0 1 .779-.778Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='2.211' d='M10.688 5.63h1.624c.38 0 .688.308.688.688v18.994c0 .38-.308.688-.688.688h-1.624a.69.69 0 0 1-.688-.688V6.318c0-.38.308-.688.688-.688Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.805' d='M21.584 4h.832c.323 0 .584.261.584.584v20.832a.583.583 0 0 1-.584.584h-.832a.583.583 0 0 1-.584-.584V4.584c0-.323.261-.584.584-.584Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.648' d='M24.615 16.222h3.77c.339 0 .615.276.615.616v8.547a.616.616 0 0 1-.615.615h-3.77a.616.616 0 0 1-.615-.615v-8.547c0-.34.276-.616.615-.616Z'/%3E%3Cpath fill='%2329abe2' d='M3.615 17.852h4.77c.339 0 .615.275.615.615v6.918a.616.616 0 0 1-.615.615h-4.77A.616.616 0 0 1 3 25.385v-6.918c0-.34.276-.615.615-.615'/%3E%3Cpath fill='%23fcee21' d='M14.779 12.963h4.442a.78.78 0 0 1 .779.778v11.48a.78.78 0 0 1-.779.779h-4.442a.78.78 0 0 1-.779-.779v-11.48a.78.78 0 0 1 .779-.778'/%3E%3Cpath fill='%23f7931e' d='M10.688 5.63h1.624c.38 0 .688.308.688.688v18.994c0 .38-.308.688-.688.688h-1.624a.69.69 0 0 1-.688-.688V6.318c0-.38.308-.688.688-.688'/%3E%3Cpath fill='%23ed1c24' d='M21.584 4h.832c.323 0 .584.261.584.584v20.832a.583.583 0 0 1-.584.584h-.832a.583.583 0 0 1-.584-.584V4.584c0-.323.261-.584.584-.584'/%3E%3Cpath fill='%2329abe2' d='M24.615 16.222h3.77c.339 0 .615.276.615.616v8.547a.616.616 0 0 1-.615.615h-3.77a.616.616 0 0 1-.615-.615v-8.547c0-.34.276-.616.615-.616'/%3E%3C/svg%3E");
+height: 32px;
+width: 32px;
+display: inline-block;
+    vertical-align: bottom;
+}
+
+dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--txt);
+  box-shadow: 0 12px 40px #0008
+}
+
+dialog::backdrop {
+  background: #0009
+}
+
+.info-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.info-heading h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif
+}
+
+.info-repository {
+  color: var(--acc);
+  overflow-wrap: anywhere
+}
 </style>
 </head>
 <body>
 <header>
-  <h1><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' baseProfile='tiny' version='1.2'%3E%3Ccircle cx='16' cy='16' r='15' fill='none' stroke='%23fff' stroke-miterlimit='10' stroke-width='1.875'/%3E%3Ccircle cx='16' cy='16' r='15' fill='%23555d69'/%3E%3Cpath fill='%23333c47' d='M21.625 12.116V4.75l1.016-.625 7.036 5.707A14.9 14.9 0 0 1 31 16c0 8.284-6.716 15-15 15-4.64 0-8.788-2.107-11.54-5.416l6.852-7.709V5.688h2.266Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.594' d='M3.615 17.852h4.77c.339 0 .615.275.615.615v6.918a.616.616 0 0 1-.615.615h-4.77A.616.616 0 0 1 3 25.385v-6.918c0-.34.276-.615.615-.615Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.671' d='M14.779 12.963h4.442a.78.78 0 0 1 .779.778v11.48a.78.78 0 0 1-.779.779h-4.442a.78.78 0 0 1-.779-.779v-11.48a.78.78 0 0 1 .779-.778Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='2.211' d='M10.688 5.63h1.624c.38 0 .688.308.688.688v18.994c0 .38-.308.688-.688.688h-1.624a.69.69 0 0 1-.688-.688V6.318c0-.38.308-.688.688-.688Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.805' d='M21.584 4h.832c.323 0 .584.261.584.584v20.832a.583.583 0 0 1-.584.584h-.832a.583.583 0 0 1-.584-.584V4.584c0-.323.261-.584.584-.584Z'/%3E%3Cpath fill='none' stroke='%23000' stroke-linejoin='bevel' stroke-width='1.648' d='M24.615 16.222h3.77c.339 0 .615.276.615.616v8.547a.616.616 0 0 1-.615.615h-3.77a.616.616 0 0 1-.615-.615v-8.547c0-.34.276-.616.615-.616Z'/%3E%3Cpath fill='%2329abe2' d='M3.615 17.852h4.77c.339 0 .615.275.615.615v6.918a.616.616 0 0 1-.615.615h-4.77A.616.616 0 0 1 3 25.385v-6.918c0-.34.276-.615.615-.615'/%3E%3Cpath fill='%23fcee21' d='M14.779 12.963h4.442a.78.78 0 0 1 .779.778v11.48a.78.78 0 0 1-.779.779h-4.442a.78.78 0 0 1-.779-.779v-11.48a.78.78 0 0 1 .779-.778'/%3E%3Cpath fill='%23f7931e' d='M10.688 5.63h1.624c.38 0 .688.308.688.688v18.994c0 .38-.308.688-.688.688h-1.624a.69.69 0 0 1-.688-.688V6.318c0-.38.308-.688.688-.688'/%3E%3Cpath fill='%23ed1c24' d='M21.584 4h.832c.323 0 .584.261.584.584v20.832a.583.583 0 0 1-.584.584h-.832a.583.583 0 0 1-.584-.584V4.584c0-.323.261-.584.584-.584'/%3E%3Cpath fill='%2329abe2' d='M24.615 16.222h3.77c.339 0 .615.276.615.616v8.547a.616.616 0 0 1-.615.615h-3.77a.616.616 0 0 1-.615-.615v-8.547c0-.34.276-.616.615-.616'/%3E%3C/svg%3E"> ERG Workout Editor</h1>
+  <h1><span class="icon"></span> ERG-Workout-Editor</h1>
+  <button id="btnInfo" type="button" aria-haspopup="dialog" aria-controls="infoDialog">Über...</button>
   <button id="btnNew">Neu</button>
   <button id="btnOpen">Öffnen…</button>
+  <select id="workoutTemplate" aria-label="Workout-Vorlage laden">
+    <option value="">Vorlage laden…</option>
+    <option value="vo2max">VO2max</option>
+    <option value="threshold">Threshold</option>
+    <option value="sweet-spot">Sweet Spot</option>
+    <option value="tempo">Tempo</option>
+    <option value="zone-2">Zone 2</option>
+    <option value="over-unders">Over-Unders</option>
+  </select>
   <input type="file" id="file" accept=".erg,.mrc,.txt" style="display:none">
   <button id="btnSave" class="primary">Als .erg speichern</button>
   <button id="btnMrc">Als .mrc speichern</button>
   <label style="flex-direction:row;align-items:center;gap:6px">FTP (W)
     <input id="ftp" type="number" value="250" min="50" max="600" style="width:75px"></label>
 </header>
+
+<dialog id="infoDialog" aria-labelledby="infoTitle">
+  <div class="info-heading">
+    <span class="icon" aria-hidden="true"></span>
+    <h2 id="infoTitle">ERG-Workout-Editor</h2>
+  </div>
+  <p>Workouts erstellen und bearbeiten, als ERG oder MRC exportieren.</p>
+  <p>Neuste Version und weitere Infos findet du im <a class="info-repository" href="https://github.com/zenziwerken/ERG-Workout-Editor" target="_blank" rel="noopener noreferrer">GitHub-Repository</a></p>
+  <form method="dialog">
+    <button class="primary">Schließen</button>
+  </form>
+</dialog>
 
 <main>
   <section>
@@ -378,8 +438,8 @@ tr.drop-below td {
       <button id="btnAddInt">+ Intervalle</button>
     </div>
     <div class="row">
-      <button id="btnUp">↑</button><button id="btnDown">↓</button>
       <button id="btnDup">Duplizieren</button>
+      <button id="btnSelectSame">Gleiche auswählen</button>
       <button id="btnDel" class="danger">Löschen</button>
     </div>
     <table>
@@ -512,13 +572,31 @@ function draw(){
 /* ---------- Maus-Interaktion ---------- */
 let drag=null;
 function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-function updatePowerHint(e){
+function isPowerDragTarget(s,y){
+  return Math.abs(y-view.y((s.a+s.b)/2))<14 || y<view.y(Math.max(s.a,s.b))+6;
+}
+function updateDragHint(e){
   const hint=$('powerHint'), r=canvas.getBoundingClientRect();
-  const levels=drag.indices.filter(i=>segs[i].type==='steady').map(i=>segs[i].a);
-  if(!drag.top||!levels.length){hint.style.display='none';return;}
-  const avg=levels.reduce((sum,p)=>sum+p,0)/levels.length;
-  const power=toDisp(avg), suffix=mode()==='watt'?' W':'%';
-  hint.textContent=`${power}${suffix}`;
+  if(drag.edge){
+    hint.textContent=fmt(segs[sel].dur);
+  } else if(drag.top){
+    const suffix=mode()==='watt'?' W':'%';
+    const formatPower=p=>`${toDisp(p)}${suffix}`;
+    const reference=segs[sel];
+    if(reference.type==='ramp'){
+      hint.textContent=e.altKey
+        ? `${formatPower(reference.a)} → ${formatPower(reference.b)}`
+        : formatPower(reference[drag.side]);
+    } else {
+      const levels=drag.indices.filter(i=>segs[i].type==='steady').map(i=>segs[i].a);
+      if(!levels.length){hint.style.display='none';return;}
+      const avg=levels.reduce((sum,p)=>sum+p,0)/levels.length;
+      hint.textContent=formatPower(avg);
+    }
+  } else {
+    hint.style.display='none';
+    return;
+  }
   hint.style.display='block';
   hint.style.left=`${Math.max(4,Math.min(r.width-hint.offsetWidth-4,e.clientX-r.left+12))}px`;
   hint.style.top=`${Math.max(4,Math.min(r.height-hint.offsetHeight-4,e.clientY-r.top+12))}px`;
@@ -528,15 +606,18 @@ canvas.addEventListener('mousedown',e=>{
   selectSegment(h.i,e);
   const s=segs[sel];
   const edge = Math.abs(x-h.x2)<7;
-  const top = Math.abs(y-view.y((s.a+s.b)/2))<14 || y<view.y(Math.max(s.a,s.b))+6;
-  drag={edge, top:!edge&&top, startY:y, startX:x, indices:[...selected], originals:new Map([...selected].map(i=>[i,{...segs[i]}])), side: x<(h.x1+h.x2)/2?'a':'b'};
+  const top = !edge&&isPowerDragTarget(s,y);
+  drag={edge, top, startY:y, startX:x, indices:[...selected], originals:new Map([...selected].map(i=>[i,{...segs[i]}])), side: x<(h.x1+h.x2)/2?'a':'b'};
   refresh(false); e.preventDefault();
 });
 window.addEventListener('mousemove',e=>{
   const {x,y}=pos(e);
   if(!drag){
     const h=view.hit&&view.hit.find(h=>selected.has(h.i)&&x>=h.x1&&x<=h.x2&&y>0&&y<view.h);
-    canvas.style.cursor = h? (Math.abs(x-h.x2)<7?'ew-resize':'ns-resize'):'default'; return;
+    if(!h){canvas.style.cursor='default';return;}
+    const edge=Math.abs(x-h.x2)<7;
+    canvas.style.cursor=edge?'ew-resize':isPowerDragTarget(segs[h.i],y)?'ns-resize':'default';
+    return;
   }
   const fine=e.shiftKey;
   if(drag.edge){
@@ -560,7 +641,7 @@ window.addEventListener('mousemove',e=>{
       }
     });
   }
-  updatePowerHint(e);
+  updateDragHint(e);
   refresh(false);
 });
 window.addEventListener('mouseup',()=>{ if(drag){drag=null;$('powerHint').style.display='none';refresh();} });
@@ -578,12 +659,13 @@ function renderRows(){
   segs.forEach((s,i)=>{
     const tr=document.createElement('tr'); if(selected.has(i))tr.className='sel';
     tr.dataset.i=i;
+    const endField=s.type==='steady'?'':`<input type="number" min="0" data-k="b" data-i="${i}" value="${toDisp(s.b)}">`;
     tr.innerHTML=`<td>${i+1}</td>
       <td><select data-k="type" data-i="${i}"><option value="steady"${s.type==='steady'?' selected':''}>Steady</option><option value="ramp"${s.type==='ramp'?' selected':''}>Rampe</option></select></td>
       <td><input type="number" min="0" data-k="min" data-i="${i}" value="${Math.floor(s.dur/60)}"></td>
       <td><input type="number" min="0" max="59" data-k="sec" data-i="${i}" value="${s.dur%60}"></td>
       <td><input type="number" min="0" data-k="a" data-i="${i}" value="${toDisp(s.a)}"></td>
-      <td><input type="number" min="0" data-k="b" data-i="${i}" value="${toDisp(s.b)}" ${s.type==='steady'?'disabled':''}></td>
+      <td>${endField}</td>
       <td class="ico"><button class="handle" data-i="${i}" title="Ziehen zum Verschieben">☰</button></td>
       <td class="ico"><button class="trash" data-i="${i}" title="Löschen">🗑</button></td>`;
     tb.appendChild(tr);
@@ -713,9 +795,17 @@ $('btnDup').onclick=()=>{
   selected=new Set(copies.map((_,i)=>insertAt+i)); selectionAnchor=insertAt;
   refresh();
 };
-$('btnUp').onclick=()=>{ if(sel>0){[segs[sel-1],segs[sel]]=[segs[sel],segs[sel-1]];sel--;refresh();} };
-$('btnDown').onclick=()=>{ if(sel<segs.length-1){[segs[sel+1],segs[sel]]=[segs[sel],segs[sel+1]];sel++;refresh();} };
+$('btnSelectSame').onclick=()=>{
+  const reference=segs[sel]; if(!reference)return;
+  const watts=p=>Math.round(p*ftp()/100);
+  selected=new Set(segs.flatMap((s,i)=>
+    s.type===reference.type&&watts(s.a)===watts(reference.a)&&watts(s.b)===watts(reference.b)?[i]:[]
+  ));
+  selectionAnchor=sel;
+  refresh();
+};
 $('btnNew').onclick=()=>{ if(confirm('Aktuelles Workout verwerfen?')){segs=[{type:'steady',dur:300,a:50,b:50}];sel=0;$('name').value='Neues Workout';$('desc').value='';refresh();} };
+$('btnInfo').onclick=()=>$('infoDialog').showModal();
 
 /* ---------- ERG / MRC Export ---------- */
 function buildPoints(){
@@ -769,8 +859,152 @@ function parseFile(text){
   // Benachbarte identische Steady-Segmente (entstehen durch Export) zusammenfassen nicht nötig, aber Steady/Steady mit gleichem Wert mergen
   const merged=[]; out.forEach(s=>{const l=merged[merged.length-1];
     if(l&&l.type==='steady'&&s.type==='steady'&&Math.abs(l.a-s.a)<0.01) l.dur+=s.dur; else merged.push(s);});
-  segs=merged; sel=0;
+  segs=merged; sel=0; selected=new Set(segs.length?[sel]:[]); selectionAnchor=sel;
 }
+
+const workoutTemplates=[
+  {id:'vo2max',name:'VO2max_55min',content:`[COURSE HEADER]
+VERSION = 2
+UNITS = METRIC
+DESCRIPTION = VO2max_5x3min_FTP250
+FILE NAME = VO2max_55min.erg
+MINUTES = 55
+[END COURSE HEADER]
+[COURSE DATA]
+0.00 125
+10.00 165
+15.00 290
+18.00 290
+21.00 150
+21.00 290
+24.00 290
+27.00 150
+27.00 290
+30.00 290
+33.00 150
+33.00 290
+36.00 290
+39.00 150
+39.00 290
+42.00 290
+45.00 150
+55.00 125
+[END COURSE DATA]`},
+  {id:'threshold',name:'Threshold_73min',content:`[COURSE HEADER]
+VERSION = 2
+UNITS = METRIC
+DESCRIPTION = Threshold_4x8min_FTP250
+FILE NAME = Threshold_73min.erg
+MINUTES = 73
+[END COURSE HEADER]
+[COURSE DATA]
+0.00 125
+10.00 165
+15.00 250
+23.00 250
+27.00 150
+27.00 250
+35.00 250
+39.00 150
+39.00 250
+47.00 250
+51.00 150
+51.00 250
+59.00 250
+63.00 150
+73.00 125
+[END COURSE DATA]`},
+  {id:'sweet-spot',name:'SweetSpot_74min',content:`[COURSE HEADER]
+VERSION = 2
+UNITS = METRIC
+DESCRIPTION = SweetSpot_3x12min_FTP250
+FILE NAME = SweetSpot_74min.erg
+MINUTES = 74
+[END COURSE HEADER]
+[COURSE DATA]
+0.00 125
+12.00 165
+16.00 225
+28.00 225
+32.00 150
+32.00 225
+44.00 225
+48.00 150
+48.00 225
+60.00 225
+64.00 150
+74.00 125
+[END COURSE DATA]`},
+  {id:'tempo',name:'Tempo_85min',content:`[COURSE HEADER]
+VERSION = 2
+UNITS = METRIC
+DESCRIPTION = Tempo_3x15min_FTP250
+FILE NAME = Tempo_85min.erg
+MINUTES = 85
+[END COURSE HEADER]
+[COURSE DATA]
+0.00 125
+10.00 165
+15.00 210
+30.00 210
+35.00 150
+35.00 210
+50.00 210
+55.00 150
+55.00 210
+70.00 210
+75.00 150
+85.00 125
+[END COURSE DATA]`},
+  {id:'zone-2',name:'Zone2_90min',content:`[COURSE HEADER]
+VERSION = 2
+UNITS = METRIC
+DESCRIPTION = Zone2_90min_FTP250
+FILE NAME = Zone2_90min.erg
+MINUTES = 90
+[END COURSE HEADER]
+[COURSE DATA]
+0.00 125
+10.00 165
+80.00 165
+90.00 125
+[END COURSE DATA]`},
+  {id:'over-unders',name:'OverUnders_60min',content:`[COURSE HEADER]
+VERSION = 2
+UNITS = METRIC
+DESCRIPTION = OverUnders_3x9min_FTP250
+FILE NAME = OverUnders_60min.erg
+MINUTES = 60
+[END COURSE HEADER]
+[COURSE DATA]
+0.00 125
+10.00 165
+15.00 238
+17.00 263
+18.00 238
+20.00 263
+21.00 238
+23.00 263
+24.00 150
+28.00 150
+28.00 238
+30.00 263
+31.00 238
+33.00 263
+34.00 238
+36.00 263
+37.00 150
+41.00 150
+41.00 238
+43.00 263
+44.00 238
+46.00 263
+47.00 238
+49.00 263
+50.00 150
+60.00 125
+[END COURSE DATA]`}
+];
 
 /* ---------- Datei I/O ---------- */
 function download(name,text){
@@ -782,6 +1016,16 @@ const safe=()=>($('name').value||'workout').replace(/[^\w\-. äöüÄÖÜß]/g,'
 $('btnSave').onclick=()=>download(safe()+'.erg',buildFile('watt'));
 $('btnMrc').onclick=()=>download(safe()+'.mrc',buildFile('percent'));
 $('btnOpen').onclick=()=>$('file').click();
+$('workoutTemplate').onchange=()=>{
+  const template=workoutTemplates.find(item=>item.id===$('workoutTemplate').value);
+  if(!template)return;
+  try{
+    parseFile(template.content);
+    $('name').value=template.name;
+    refresh();
+  }catch(err){alert(err.message);}
+  $('workoutTemplate').value='';
+};
 $('file').onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
   const r=new FileReader();
