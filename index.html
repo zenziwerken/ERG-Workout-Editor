@@ -177,6 +177,14 @@ table {
   position: relative
 }
 
+canvas {
+  touch-action: none
+}
+
+.handle {
+  touch-action: none
+}
+
 #powerHint {
   position: absolute;
   display: none;
@@ -738,7 +746,7 @@ function draw(){
   });
 }
 
-/* ---------- Maus-Interaktion ---------- */
+/* ---------- Diagramm-Interaktion ---------- */
 let drag=null;
 function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 function isPowerDragTarget(s,y){
@@ -770,24 +778,28 @@ function updateDragHint(e){
   hint.style.left=`${Math.max(4,Math.min(r.width-hint.offsetWidth-4,e.clientX-r.left+12))}px`;
   hint.style.top=`${Math.max(4,Math.min(r.height-hint.offsetHeight-4,e.clientY-r.top+12))}px`;
 }
-canvas.addEventListener('mousedown',e=>{
+canvas.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
   const {x,y}=pos(e); const h=view.hit.find(h=>x>=h.x1&&x<=h.x2); if(!h)return;
   selectSegment(h.i,e);
   const s=segs[sel];
   const edge = Math.abs(x-h.x2)<7;
   const top = !edge&&isPowerDragTarget(s,y);
-  drag={edge, top, startY:y, startX:x, indices:[...selected], originals:new Map([...selected].map(i=>[i,{...segs[i]}])), side: x<(h.x1+h.x2)/2?'a':'b'};
+  drag={pointerId:e.pointerId,edge, top, startY:y, startX:x, indices:[...selected], originals:new Map([...selected].map(i=>[i,{...segs[i]}])), side: x<(h.x1+h.x2)/2?'a':'b'};
+  canvas.setPointerCapture(e.pointerId);
   refresh(false); e.preventDefault();
 });
-window.addEventListener('mousemove',e=>{
+canvas.addEventListener('pointermove',e=>{
   const {x,y}=pos(e);
   if(!drag){
+    if(e.pointerType!=='mouse')return;
     const h=view.hit&&view.hit.find(h=>selected.has(h.i)&&x>=h.x1&&x<=h.x2&&y>0&&y<view.h);
     if(!h){canvas.style.cursor='default';return;}
     const edge=Math.abs(x-h.x2)<7;
     canvas.style.cursor=edge?'ew-resize':isPowerDragTarget(segs[h.i],y)?'ns-resize':'default';
     return;
   }
+  if(e.pointerId!==drag.pointerId)return;
   const fine=e.shiftKey;
   if(drag.edge){
     const dt=view.t(x)-view.t(drag.startX);
@@ -813,7 +825,15 @@ window.addEventListener('mousemove',e=>{
   updateDragHint(e);
   refresh(false);
 });
-window.addEventListener('mouseup',()=>{ if(drag){drag=null;$('powerHint').style.display='none';refresh();} });
+function finishChartDrag(e){
+  if(!drag||(e&&e.pointerId!==drag.pointerId))return;
+  drag=null;
+  $('powerHint').style.display='none';
+  refresh();
+}
+canvas.addEventListener('pointerup',finishChartDrag);
+canvas.addEventListener('pointercancel',finishChartDrag);
+canvas.addEventListener('lostpointercapture',finishChartDrag);
 window.addEventListener('keydown',e=>{
   if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
   if(e.key==='Delete'||e.key==='Backspace') del();
@@ -872,61 +892,93 @@ $('rows').addEventListener('click',e=>{
 });
 
 /* ---------- Zeile verschieben (Drag & Drop am Griff) ---------- */
-let dragRow=null;
+let dragRow=null, touchRowDrag=null;
 
-// Zeile ist nur ziehbar, solange man den Griff anfasst (Eingabefelder bleiben normal bedienbar)
+// Zeile ist nur mit dem Griff ziehbar (Eingabefelder bleiben normal bedienbar).
 $('rows').addEventListener('mousedown',e=>{
-  const h=e.target.closest('.handle');
   const tr=e.target.closest('tr');
-  if(tr) tr.draggable = !!h;
+  if(tr) tr.draggable=!!e.target.closest('.handle');
 });
 $('rows').addEventListener('mouseup',()=>{
   [...$('rows').children].forEach(r=>r.draggable=false);
 });
 
+function clearDropMarks(){
+  [...$('rows').children].forEach(r=>r.classList.remove('drop-above','drop-below'));
+}
+function finishRowMove(from,to){
+  if(from===null||to===null)return;
+  const [item]=segs.splice(from,1);
+  if(to>from)to--;
+  segs.splice(to,0,item);
+  sel=to;
+  selected=new Set([to]); selectionAnchor=to;
+  refresh();
+}
+function markRowDrop(clientX,clientY){
+  const tr=document.elementFromPoint(clientX,clientY)?.closest('#rows tr');
+  clearDropMarks();
+  if(!tr)return null;
+  const r=tr.getBoundingClientRect(), below=clientY>r.top+r.height/2;
+  tr.classList.add(below?'drop-below':'drop-above');
+  return +tr.dataset.i+(below?1:0);
+}
+
+// Pointer handling supplements native mouse drag-and-drop for touch screens.
+$('rows').addEventListener('pointerdown',e=>{
+  const handle=e.target.closest('.handle'), tr=e.target.closest('tr');
+  if(e.pointerType!=='touch'||!handle||!tr)return;
+  e.preventDefault();
+  const i=+tr.dataset.i;
+  selectSegment(i,e);
+  [...$('rows').children].forEach((row,index)=>row.classList.toggle('sel',selected.has(index)));
+  draw();
+  touchRowDrag={pointerId:e.pointerId,from:i,to:null};
+  handle.setPointerCapture(e.pointerId);
+  tr.classList.add('dragging');
+});
+$('rows').addEventListener('pointermove',e=>{
+  if(!touchRowDrag||e.pointerId!==touchRowDrag.pointerId)return;
+  touchRowDrag.to=markRowDrop(e.clientX,e.clientY);
+});
+function finishTouchRowDrag(e){
+  if(!touchRowDrag||e.pointerId!==touchRowDrag.pointerId)return;
+  const {from,to}=touchRowDrag;
+  touchRowDrag=null;
+  clearDropMarks();
+  if(to!==null)finishRowMove(from,to);
+  else [...$('rows').children].forEach(r=>r.classList.remove('dragging'));
+}
+$('rows').addEventListener('pointerup',finishTouchRowDrag);
+$('rows').addEventListener('pointercancel',finishTouchRowDrag);
+
 $('rows').addEventListener('dragstart',e=>{
-  const tr=e.target.closest('tr'); if(!tr||!tr.draggable) return;
+  const tr=e.target.closest('tr'); if(!tr||!tr.draggable)return;
   dragRow=+tr.dataset.i;
   tr.classList.add('dragging');
   e.dataTransfer.effectAllowed='move';
   e.dataTransfer.setData('text/plain',String(dragRow));
 });
-
-function clearDropMarks(){
-  [...$('rows').children].forEach(r=>r.classList.remove('drop-above','drop-below'));
-}
-
 $('rows').addEventListener('dragover',e=>{
-  if(dragRow===null) return;
+  if(dragRow===null)return;
   e.preventDefault();
-  const tr=e.target.closest('tr'); if(!tr) return;
-  const r=tr.getBoundingClientRect();
-  const below=e.clientY>r.top+r.height/2;
-  clearDropMarks();
-  tr.classList.add(below?'drop-below':'drop-above');
+  markRowDrop(e.clientX,e.clientY);
 });
-
 $('rows').addEventListener('dragleave',e=>{
-  if(!$('rows').contains(e.relatedTarget)) clearDropMarks();
+  if(!$('rows').contains(e.relatedTarget))clearDropMarks();
 });
-
 $('rows').addEventListener('drop',e=>{
-  if(dragRow===null) return;
+  if(dragRow===null)return;
   e.preventDefault();
-  const tr=e.target.closest('tr'); if(!tr){ return; }
+  const tr=e.target.closest('tr'); if(!tr)return;
   const r=tr.getBoundingClientRect();
-  let to=+tr.dataset.i + (e.clientY>r.top+r.height/2 ? 1 : 0);
-  const from=dragRow;
-  const [item]=segs.splice(from,1);
-  if(to>from) to--;               // Index nach dem Entfernen korrigieren
-  segs.splice(to,0,item);
-  sel=to; dragRow=null;
-  refresh();
+  const to=+tr.dataset.i+(e.clientY>r.top+r.height/2?1:0);
+  finishRowMove(dragRow,to);
+  dragRow=null;
 });
-
 $('rows').addEventListener('dragend',()=>{
   dragRow=null; clearDropMarks();
-  [...$('rows').children].forEach(r=>{r.draggable=false; r.classList.remove('dragging');});
+  [...$('rows').children].forEach(r=>{r.draggable=false;r.classList.remove('dragging');});
 });
 
 /* ---------- Aktionen ---------- */
