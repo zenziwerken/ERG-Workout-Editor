@@ -16,13 +16,10 @@ Keine Installation, keine Server, keine Kosten und kein Abo.
 
 ## Screenshots
 
-### Intervalltraining
+### Verwendung
 
-![ERG Workout Editor mit einem Intervalltraining und Workout-Vorschau](./Screenshot_1.png)
+![ERG Workout Editor mit einem Intervalltraining und Workout-Vorschau](./screenshot.gif)
 
-### Workout mit verschiedenen Leistungszonen
-
-![ERG Workout Editor mit Rampen- und Steady-Blöcken in verschiedenen Leistungszonen](./Screenshot_2.png)
 
 
 ## 🙏 Credits
